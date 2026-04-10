@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+.header {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+}
+
+.container {
+    width: 320px;
+    margin: 80px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    margin: 8px;
+    width: 90%;
+}
+
+button {
+    padding: 10px 20px;
+    background: #4facfe;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">FloodForecast</div>
+
+<div class="container">
+<h2>Sign Up</h2>
+
+<input id="username" placeholder="Username"><br>
+<input id="fname" placeholder="First Name"><br>
+<input id="lname" placeholder="Last Name"><br>
+<input id="email" placeholder="Email"><br>
+<input id="mobile" placeholder="Mobile"><br>
+<input id="pass" type="password" placeholder="Password"><br>
+<input id="cpass" type="password" placeholder="Confirm Password"><br>
+
+<button onclick="signup()">Register</button>
+</div>
+
+<script>
+function signup(){
+
+    const username = document.getElementById("username").value;
+    const fname = document.getElementById("fname").value;
+    const lname = document.getElementById("lname").value;
+    const email = document.getElementById("email").value;
+    const mobile = document.getElementById("mobile").value;
+    const pass = document.getElementById("pass").value;
+    const cpass = document.getElementById("cpass").value;
+
+    if(pass !== cpass){
+        alert("Passwords not matching");
+        return;
+    }
+
+    const user = {
+        username, fname, lname, email, mobile, password: pass
+    };
+
+    // ✅ store using username (IMPORTANT FIX)
+    localStorage.setItem(username, JSON.stringify(user));
+
+    alert("Registered successfully");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

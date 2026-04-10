@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FloodGuard</title>
+
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.min.js"></script>
+
+</head>
+
+<body>
+
+<header class="navbar">
+   
+    <h1>FloodGuard</h1>
+ <div class="profile-container">
+    <div class="profile-icon" onclick="toggleMenu()">S</div>
+
+    <div class="dropdown-menu" id="dropdownMenu">
+        <div class="user-info" id="displayUser">User</div>
+
+        <div class="menu-item" onclick="window.location.href='profile.html'">👤 User Details</div>
+        <div class="menu-item" onclick="window.location.href='history.html'">🕘 History</div>
+        <div class="menu-item" onclick="showAlerts()">⚠ Alerts</div>
+        <div class="menu-item" onclick="window.location.href='help.html'">❓ Help</div>
+        <div class="menu-item logout" onclick="logout()">🚪 Sign Out</div>
+    </div>
+</div>
+    <input type="text" id="searchBox">
+    <button id="searchBtn">🔍</button>
+    <button id="locationBtn">📍</button>
+    <p id="locationText" style="margin-left:15px; font-size:14px;"></p>
+<div id="alertBox" style="
+    display:none;
+    position:fixed;
+    top:80px;
+    right:20px;
+    width:280px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    z-index:2000;
+">
+    <h3>⚠ Weather Alert</h3>
+    <p id="alertContent"></p>
+    <button onclick="closeAlert()" style="
+        margin-top:10px;
+        padding:5px 10px;
+        border:none;
+        background:#0B3C5D;
+        color:white;
+        border-radius:5px;
+        cursor:pointer;
+    ">Close</button>
+</div>
+
+</header>
+
+<div id="loader" style="display:none;">Loading...</div>
+
+<div class="container">
+
+<!-- WEATHER -->
+<div class="weather-cards">
+    <div class="card">🌡 --°C</div>
+    <div class="card">💧 --%</div>
+    <div class="card">🌬 --</div>
+    <div class="card">🤒 --</div>
+</div>
+
+<div style="text-align:center;">
+    <img id="weatherIcon" style="width:100px;">
+    <p id="conditionText">--</p>
+</div>
+
+<!-- MAP -->
+<div id="map"></div>
+
+<!-- FLOOD -->
+<h3>Flood Risk</h3>
+<p id="floodStatus">--</p>
+
+<!-- MAIN GRAPH -->
+<canvas id="rainChart"></canvas>
+
+<!-- HOURLY -->
+<h3>Next 24 Hours</h3>
+<div id="hourlyContainer"></div>
+
+<!-- SEA -->
+<h3 style="margin-top:20px;">🌊 Sea Conditions</h3>
+<h3 id="graphRisk" style="text-align:center; margin-top:10px;"></h3>
+<div class="sea-box">
+    <h4>Wave Height (ft)</h4>
+    <canvas id="waveChart"></canvas>
+</div>
+
+<div class="sea-box">
+    <h4>Swell (ft)</h4>
+    <canvas id="swellChart"></canvas>
+</div>
+
+<div class="sea-box">
+    <h4>Tide (MLLW ft)</h4>
+    <canvas id="tideChart"></canvas>
+</div>
+
+<!-- CHAT -->
+<div class="chatbox">
+    <div class="chat-header">Flood AI</div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-input">
+        <input type="text" id="chatInput">
+        <button id="sendBtn">➤</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- ✅ HEATMAP -->
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

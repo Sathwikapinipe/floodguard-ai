@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History</title>
+
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+body {
+    text-align: center;
+    padding: 20px;
+}
+
+.history-box {
+    background: white;
+    padding: 15px;
+    margin: 10px auto;
+    width: 300px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Search History</h2>
+
+<div id="historyList"></div>
+
+
+<script>
+const history = JSON.parse(localStorage.getItem("history")) || [];
+
+const container = document.getElementById("historyList");
+
+history.reverse().forEach(item => {
+    const div = document.createElement("div");
+    div.className = "history-box";
+
+    div.innerHTML = `
+        <h3>${item.city}</h3>
+        <p>${item.date}</p>
+        <p>🌡 Temp: ${item.temp}°C</p>
+        <p>💧 Humidity: ${item.humidity}%</p>
+        <p>🌬 Wind: ${item.wind}</p>
+    `;
+
+    container.appendChild(div);
+});
+</script>
+
+</body>
+</html>

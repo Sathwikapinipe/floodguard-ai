@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Help</title>
+
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+    background: #f0f8ff;
+}
+
+.box {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Help Center</h2>
+
+<div class="box" onclick="showAccount()">👤 Regarding Account</div>
+<div class="box" onclick="showWeather()">🌧 Regarding Weather</div>
+
+<div id="content"></div>
+
+<script>
+function showAccount(){
+    document.getElementById("content").innerHTML = `
+    <h3>How to Use FloodGuard AI</h3>
+    <ul>
+        <li>Create an account using the signup page and securely log in using your credentials.</li>
+        <li>After logging in, use the search bar to enter any city name and get real-time weather and flood prediction data.</li>
+        <li>You can also use the location button to automatically detect your current location and fetch weather details instantly.</li>
+        <li>Check the flood risk section to understand whether the area is at low, moderate, or high risk based on rainfall and conditions.</li>
+        <li>Use the graph section to analyze weather trends like rain, temperature, humidity, and wind speed over time.</li>
+        <li>Visit the history page to view your previously searched cities along with their weather data and timestamps.</li>
+        <li>Access your profile section to view your personal details like name, email, and phone number.</li>
+        <li>Use the help section anytime if you are confused about features or need emergency information.</li>
+        <li>Always log out after usage to keep your account safe and secure.</li>
+    </ul>`;
+}
+
+function showWeather(){
+    document.getElementById("content").innerHTML = `
+    <h3>Emergency & Helpline Contacts</h3>
+    <ul>
+        <li>🚓 Police Emergency: 100</li>
+        <li>🚑 Ambulance Service: 108</li>
+        <li>🔥 Fire & Rescue: 101</li>
+        <li>🌊 National Disaster Management: 1070</li>
+        <li>📞 State Disaster Control Room: 1077</li>
+        <li>☎ Women Helpline: 1091</li>
+        <li>👶 Child Helpline: 1098</li>
+        <li>🆘 Emergency Response Support System: 112</li>
+        <li>⚡ Electricity Emergency: 1912</li>
+        <li>💧 Water Supply Complaint: 1916</li>
+    </ul>
+
+    <h3>Basic Flood Safety Instructions</h3>
+    <ul>
+        <li>Move immediately to higher ground if water levels start rising.</li>
+        <li>Avoid walking or driving through flooded areas as water depth can be misleading.</li>
+        <li>Keep emergency supplies ready such as food, water, flashlight, and first aid kit.</li>
+        <li>Disconnect electrical appliances to prevent shocks.</li>
+        <li>Stay updated with official alerts and follow government instructions.</li>
+        <li>Keep your mobile phone fully charged for emergency communication.</li>
+    </ul>`;
+}
+</script>
+
+</body>
+</html>

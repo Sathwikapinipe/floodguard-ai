@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    margin: 0;
+    padding: 20px;
+    color: white;
+}
+
+.header {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.box {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background: red;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">User Profile</div>
+
+<div class="box" id="details"></div>
+
+<div class="box">
+    <h3>History</h3>
+    <p>Check from menu → History page</p>
+</div>
+
+<div class="box">
+    <h3>Notifications</h3>
+    <p>No alerts currently</p>
+</div>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+const userName = localStorage.getItem("currentUser");
+const user = JSON.parse(localStorage.getItem(userName));
+
+document.getElementById("details").innerHTML = `
+    <h3>👤 ${user.username}</h3>
+    <p><b>First Name:</b> ${user.fname}</p>
+    <p><b>Last Name:</b> ${user.lname}</p>
+    <p><b>Email:</b> ${user.email}</p>
+    <p><b>Mobile:</b> ${user.mobile}</p>
+`;
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
